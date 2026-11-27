@@ -1,29 +1,47 @@
+{# Container centralizado para o rodapé #}
 <div class="container">
     <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+        
+        {# Bloco esquerdo: logo/marca e copyright #}
         <div class="col-md-4 d-flex align-items-center">
-            <a href="/" class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1" aria-label="Bootstrap">
+            {# Troque href="/" por {{ url_for('nome_da_rota_inicial') }} se usar Flask #}
+            <a href="/"
+               class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1"
+               aria-label="Página inicial">
+                {# Requer <symbol id="bootstrap"> carregado no template base ou SVG sprite #}
                 <svg class="bi" width="30" height="24" aria-hidden="true">
                     <use href="#bootstrap"></use>
                 </svg>
             </a>
-            <span class="mb-3 mb-md-0 text-body-secondary">© 2026 Company, Inc</span>
+            <span class="mb-3 mb-md-0 text-body-secondary">© 2026 Sua Empresa. Todos os direitos reservados.</span>
         </div>
 
-        <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
+        {# Bloco direito: links de redes sociais #}
+        <ul class="nav col-md-4 justify-content-end list-unstyled d-flex mb-0">
             <li class="ms-3">
-                <a class="text-body-secondary" href="#" aria-label="Instagram">
+                {# Substitua "#" pela URL real do perfil e adicione target="_blank" rel="noopener noreferrer" se abrir em nova aba #}
+                <a class="text-body-secondary"
+                   href="https://instagram.com"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
                     <svg class="bi" width="24" height="24" aria-hidden="true">
                         <use href="#instagram"></use>
                     </svg>
                 </a>
             </li>
             <li class="ms-3">
-                <a class="text-body-secondary" href="#" aria-label="Facebook">
+                <a class="text-body-secondary"
+                   href="https://facebook.com"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
                     <svg class="bi" width="24" height="24" aria-hidden="true">
                         <use href="#facebook"></use>
                     </svg>
                 </a>
             </li>
         </ul>
+
     </footer>
 </div>

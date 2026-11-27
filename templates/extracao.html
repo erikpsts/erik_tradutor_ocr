@@ -1,18 +1,53 @@
+<!-- Herda a estrutura base do layout (cabeçalho, importações CSS/JS, etc.) -->
 {% extends 'base.html' %}
+
+<!-- Define o título da aba do navegador para este template -->
 {% block title %}Texto extraído{% endblock %}
+
+<!-- Inicia o bloco principal de conteúdo inserido dentro de base.html -->
 {% block content %}
+    <!-- Contêiner centralizado do Bootstrap -->
     <div class="container">
-        <div class="row justify-container-center align-items-center min-vh-content">
+        <!-- Linha que centraliza o conteúdo horizontalmente e alinha verticalmente -->
+        <div class="row justify-content-center align-items-center min-vh-content">
+            <!-- Coluna de largura média ocupando 8 de 12 colunas em telas médias/grandes -->
             <div class="col-md-8">
+                <!-- Cartão visual com preenchimento interno (p-4) e sombra pronunciada (shadow-lg) -->
                 <div class="card p-4 shadow-lg">
+                    <!-- Título centralizado do cartão -->
                     <h2 class="card-title text-center mb-4">
                         Edição de texto extraído
                     </h2>
-                    <form action="" method="POST">
+
+                    <!-- Formulário principal; cada botão define para qual rota (formaction) os dados serão enviados -->
+                    <form method="POST">
+                        <!-- Grupo de campo de formulário com margem inferior -->
                         <div class="mb-3">
+                            <!-- Rótulo associado ao campo de texto -->
                             <label for="texto" class="form-label">
                                 Texto extraído:
                             </label>
+
+                            <!-- Área de texto editável que recebe o conteúdo vindo do Flask via variável 'texto' -->
+                            <textarea id="texto" class="form-control" name="texto" rows="10" required>{{ texto or '' }}</textarea>
+                        </div>
+
+                        <!-- Barra de ações alinhada à direita (justify-content-end) -->
+                        <div class="d-flex justify-content-end">
+                            <!-- Link estilizado como botão para voltar à página inicial ('/') -->
+                            <a href="/" class="btn btn-primary">
+                                Voltar
+                            </a>
+
+                            <!-- Envia o conteúdo do textarea via POST para a rota '/traducao' -->
+                            <button type="submit" formaction="/traducao" formmethod="POST" class="btn btn-info ms-3">
+                                Traduzir texto
+                            </button>
+
+                            <!-- Envia o conteúdo do textarea via POST para a rota '/exportar' -->
+                            <button type="submit" formaction="/exportar" formmethod="POST" class="btn btn-success ms-2">
+                                Exportar texto
+                            </button>
                         </div>
                     </form>
                 </div>

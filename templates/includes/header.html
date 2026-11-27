@@ -1,7 +1,14 @@
-<nav class="navbar bg-body-tertiary border-bottom">
+{# Barra de navegação superior com fundo claro e borda inferior discreta #}
+<nav class="navbar bg-body-tertiary border-bottom" aria-label="Navegação principal">
   <div class="container">
+    {# Link da marca aponta dinamicamente para a rota 'index' do Flask #}
     <a class="navbar-brand d-inline-flex align-items-center gap-2" href="{{ url_for('index') }}">
-      <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" height="28">
+      {# alt="" é adequado porque "Sistema OCR" já identifica o link; ajuste width conforme a proporção do SVG #}
+      <img src="{{ url_for('static', filename='img/logo.svg') }}"
+           alt=""
+           width="28"
+           height="28"
+           class="d-inline-block">
       <span>Sistema OCR</span>
     </a>
   </div>

@@ -1,15 +1,22 @@
 {% extends 'base.html' %}
+
 {% block title %}Página Inicial{% endblock %}
+
 {% block content %}
-<div class="bg-primary-subtle min-vh-content d-flex align-items-center py-5">
+{# 1. Trocado 'min-vh-content' por 'min-vh-100' (padrão Bootstrap 5). 
+      Se 'min-vh-content' existir no seu CSS para descontar o header, pode mantê-la. #}
+<section class="bg-primary-subtle min-vh-100 d-flex align-items-center py-5">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-7 col-lg-5">
                 <div class="card p-4 p-md-5 shadow-sm rounded-4 text-center bg-white border border-primary-subtle">
+                    
+                    {# 2. Ícone decorativo: alt="" evita que leitores de tela anunciem "Logo" sem necessidade #}
                     <div class="bg-primary-subtle rounded-circle d-inline-flex align-items-center justify-content-center mx-auto mb-3"
                          style="width: 76px; height: 76px;">
                         <img src="{{ url_for('static', filename='img/icon.png') }}"
-                             alt="Logo"
+                             alt=""
+                             aria-hidden="true"
                              class="img-fluid"
                              style="max-width: 44px; max-height: 44px;">
                     </div>
@@ -19,18 +26,28 @@
                         Envie uma foto, print ou documento em PNG, JPG ou WEBP para reconhecer o texto.
                     </p>
 
+                    {# 3. Use url_for() se souber o nome da rota no Flask (ex: url_for('texto_extraido')).
+                          Caso contrário, mantenha action="/textoExtraido". #}
                     <form action="/textoExtraido" method="POST" enctype="multipart/form-data" class="text-start">
+                        
+                        {# 4. Descomente a linha abaixo se estiver usando Flask-WTF para proteção CSRF:
+                        {{ csrf_token() }} 
+                        #}
+
                         <div class="mb-4">
                             <label for="imagem" class="form-label fw-medium">
                                 Selecione uma imagem
                             </label>
+                            
+                            {# 5. 'accept' alinhado com os formatos recomendados + 'aria-describedby' para acessibilidade #}
                             <input type="file"
                                    class="form-control form-control-lg"
                                    id="imagem"
                                    name="imagem"
-                                   accept="image/*"
+                                   accept="image/png, image/jpeg, image/webp"
+                                   aria-describedby="ajuda-imagem"
                                    required>
-                            <div class="form-text">
+                            <div id="ajuda-imagem" class="form-text">
                                 Formatos recomendados: PNG, JPG, JPEG ou WEBP.
                             </div>
                         </div>
@@ -39,9 +56,10 @@
                             Extrair texto
                         </button>
                     </form>
+
                 </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 {% endblock %}
