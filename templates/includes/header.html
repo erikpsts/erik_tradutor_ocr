@@ -4,12 +4,12 @@
     {# Link da marca aponta dinamicamente para a rota 'index' do Flask #}
     <a class="navbar-brand d-inline-flex align-items-center gap-2" href="{{ url_for('index') }}">
       {# alt="" é adequado porque "Sistema OCR" já identifica o link; ajuste width conforme a proporção do SVG #}
-      <img src="{{ url_for('static', filename='img/logo.svg') }}"
+      <img src="{{ url_for('static', filename='img/icon.png') }}"
            alt=""
            width="28"
            height="28"
            class="d-inline-block">
-      <span>Sistema OCR</span>
+      <span>Tradutor OCR</span>
     </a>
   </div>
 </nav>
